@@ -1,7 +1,6 @@
 // import express from "express";
 import dgram from "node:dgram";
-import { parse } from "./parser.js";
-
+import { handleUDPPacket } from "./controller.js";
 
 //Express Server
 // const app = express();
@@ -20,10 +19,7 @@ UDPServer.on("listening", () => {
     console.log(`Listening on ${address.address}:${address.port}`);
 })
 
-UDPServer.on("message", (msg, rinfo) => {
-    const { isRaceOn } = parse(msg);
-    console.log(isRaceOn);
-    // console.log(`Server got: ${msg.toString("binary")} from ${rinfo.address}:${rinfo.port}`)
-})
+UDPServer.on("message", handleUDPPacket);
 
+const PORT = process.env.PORT || 3000;
 UDPServer.bind(3000, "localhost");
